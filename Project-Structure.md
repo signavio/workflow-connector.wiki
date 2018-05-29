@@ -1,0 +1,1 @@
+This repository follows the standard project structure layout as defined in [golang-standards/project-layout](https://github.com/golang-standards/project-layout)
