@@ -2,5 +2,5 @@
 
 Welcome to the workflow connector wiki! Here you will find information to help you get started configuring the workflow connector and installing it on-premise.
 
-- TODO [Creating a Descriptor file from an ERM Data Model](Creating-Descriptor-File)
-- TODO [Project Structure](Project-Structure)
+- TODO [creating a descriptor file from an entity-relationship data model](Creating-Descriptor-File)
+- TODO [project structure](Project-Structure)
