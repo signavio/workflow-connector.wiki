@@ -6,6 +6,8 @@ The general workflow looks like this for an existing mysql database:
 
 2. You can then generate an enhanced entity relationship model diagram from the data dump (using mysql-workbench for example).
 
-This repository comes with an example script to show you how to create a mysql database for keeping trakc of equipment maintenance within an organization. The diagramm below shows the tables in this example database and their relationships and schema.
+This repository comes with an example script to show you how to create a mysql database for keeping track of equipment maintenance within an organization. The diagramm below shows what the database looks like.
 
 ![enhanced entity relationship model of example database](https://github.com/signavio/workflow-connector/raw/master/docs/images/equipment-maintenance-eer-diagramm.png)
+
+3. Generate a `descriptor.json` file that Workflow Accelerator can parse to understand the structure of your data. You will have to convert database specific types to the [native types](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#data-types-and-formats) that Workflow Accelerator understands
