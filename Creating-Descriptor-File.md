@@ -67,5 +67,9 @@ This repository comes with an example script to show you how to create a mysql d
       ],
       "optionsAvailable" : true,
       "fetchOneAvailable" : true
-    },
+    }
+  ],
+  "version": 1,
+  "protocolVersion": 1
+}
 ```
