@@ -10,4 +10,62 @@ This repository comes with an example script to show you how to create a mysql d
 
 ![enhanced entity relationship model of example database](https://github.com/signavio/workflow-connector/raw/master/docs/images/equipment-maintenance-eer-diagramm.png)
 
-3. Generate a `descriptor.json` file that Workflow Accelerator can parse to understand the structure of your data. You will have to convert database specific types to the [native types](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#data-types-and-formats) that Workflow Accelerator understands
+3. Generate a `descriptor.json` file that Workflow Accelerator can parse to understand the structure of your data. You will have to convert database specific types to the [native types](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#data-types-and-formats) that Workflow Accelerator understands. The descriptor file for the diagramm above (only including the equipment table) looks as follows:
+
+```json
+{
+  "key": "MaintenanceSchedulingConnector",
+  "name": "Maintenance Scheduling Connector",
+  "description": "Signavio Workflow Accelerator integration with a SQL database to help automate keeping track of equipment maintenance",
+  "typeDescriptors": [
+    {
+      "key" : "equipment",
+      "name" : "Equipment",
+      "tableName": "equipment",
+      "columnAsOptionName": "name",
+      "uniqueIdColumn": "id",
+      "fields" : [
+        {
+          "key" : "id",
+          "name" : "Equipment ID",
+          "fromColumn" : "id",
+          "type" : {
+            "name" : "text"
+          }
+        },
+        {
+          "key" : "name",
+          "name" : "Equipment Name",
+          "fromColumn" : "name",
+          "type" : {
+            "name" : "text"
+          }
+        },
+        {
+          "key" : "acquisitionCost",
+          "name" : "Acquisition Cost",
+          "type" : {
+           "name" : "money",
+           "amount": {
+             "key": "acquisitionCost",
+             "fromColumn": "acquisition_cost"
+           },
+           "currency": {
+             "value": "EUR"
+           }
+          }
+        },
+        {
+          "key" : "purchaseDate",
+          "name" : "Purchase Date",
+          "fromColumn" : "purchase_date",
+          "type" : {
+            "name" : "date",
+            "kind": "date"
+          }
+        }
+      ],
+      "optionsAvailable" : true,
+      "fetchOneAvailable" : true
+    },
+```
