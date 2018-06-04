@@ -1,0 +1,1 @@
+You will have to add the connector to your Workflow Accelerator workspace as outline the docs [here](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#configuring-a-connector)
