@@ -22,7 +22,7 @@ auth:
 logging: false
 ```
 - tcp port 443 should be open to the public internet
-- valid TLS Certificate should be generated
+- valid TLS Certificate should be generated (if the certificate was generated through intermediate CA(s), make sure to include all of their certificates in the server's certificate)
 
 ## Walkthrough
 - TODO [creating a descriptor file from an entity-relationship data model](Creating-Descriptor-File)
