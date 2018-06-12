@@ -73,3 +73,4 @@ This repository comes with an example script to show you how to create a mysql d
   "protocolVersion": 1
 }
 ```
+4. TODO Check to see if a table contains columns that should represent money and modify the descriptor.json file accordingly
