@@ -1,6 +1,6 @@
 It's possible to use the workflow-connector to communicate with a SAP ERP system.
 
-We have only tested this with SAP ByDesign using the "Opportunity Pipeline incl. Profit Center". The connector will communicate with the SAP ERP system to return a list of opportunities.
+For example, the workflow-connector can communicate with a SAP ByDesign system to return a list of opportunities (by querying the "Opportunity Pipeline incl. Profit Center" report).
 
 - The route `/opportunity/:id` provides record details for the opportunity with `:id`
 - The route `/opportunity/options/:id` formats opportunity `:id` so it can be included in an html `<select>` element
