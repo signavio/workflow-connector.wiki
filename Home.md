@@ -29,3 +29,6 @@ logging: false
 - TODO [project structure](Project-Structure)
 - TODO [Adding the connector to your Workflow Accelerator workspace](Adding-Connector)
 - TODO [Using a SAP-ERP system as endpoint](SAP-Endpoint)
+
+## Checklist
+- 
