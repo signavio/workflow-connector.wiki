@@ -25,10 +25,10 @@ logging: false
 - valid TLS Certificate should be generated (if the certificate was generated through intermediate CA(s), make sure to include all of their certificates in the server's certificate)
 
 ## Walkthrough
-- TODO [creating a descriptor file from an entity-relationship data model](Creating-Descriptor-File)
-- TODO [project structure](Project-Structure)
-- TODO [Adding the connector to your Workflow Accelerator workspace](Adding-Connector)
-- TODO [Using a SAP-ERP system as endpoint](SAP-Endpoint)
+- [creating a descriptor file from an entity-relationship data model](Creating-Descriptor-File)
+- [project structure](Project-Structure)
+- [Adding the connector to your Workflow Accelerator workspace](Adding-Connector)
+- [Using a SAP-ERP system as endpoint](SAP-Endpoint)
 
 ## Checklist
 - [Technical requirements for an on premise rollout](Technical-requirements-for-an-on-premise-rollout)
