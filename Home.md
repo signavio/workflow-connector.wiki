@@ -5,7 +5,7 @@ Welcome to the workflow connector wiki! Here you will find information to help y
 ## Prerequisites
 
 - [ ] You have followed the Installation section of the [README](https://github.com/signavio/workflow-connector) and have either downloaded the `workflow-connector` binary with associated configuration files or have compiled it yourself
-- [ ] You have provisioned all firewalls with appropriate rules to allow traffic between Signavio's Workflow Accelerator and the Workflow Connector Web Service as well traffic between your internal datbase and the Workflow Connector Web Service
+- [ ] You have provisioned all firewalls with appropriate rules to allow traffic between Signavio's Workflow Accelerator and the Workflow Connector Web Service as well as traffic between your internal database and the Workflow Connector Web Service
 
 ## Edit `config.yml`
 
