@@ -8,7 +8,7 @@ Let's assume we want to create a workflow that can instruct an intern on how to 
 
 In order for the intern to do their job properly, there are three things the intern must know: Firstly, they should know what style of coffee we want, secondly, what the necessary ingredients are and last but not least how to properly use the machines to make the best batch of coffee possible. If we model these requirements in a relational database we could end up with a data model that looks similar to the following diagram:
 
-![coffee-data-model]()
+![coffee-data-model](docs/images/coffee-data-model.png?raw=true "Coffee data model")
 
  result as to whats depicted in the following diagramm. 
 The general workflow looks like this for an existing mysql database:
