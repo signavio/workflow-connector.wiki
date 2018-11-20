@@ -1,6 +1,6 @@
 Before you start the workflow connector you have to specify the schema of the data it handles in the `config/descriptor.json` file.
 
-In order to explain the steps required in going from data model to working `descriptor.json` file, we will use a basic example here that most people should be familiar with.
+In order to explain the steps required in going from data model to working `descriptor.json` file, we will use a basic example here that most people should be familiar with. If you are able to setup a test database, you can follow along by using the database specific migration files provided in the [build](https://github.com/signavio/workflow-connector/tree/master/build) folder.
 
 ## Since everyone loves coffee
 
