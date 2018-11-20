@@ -1,5 +1,16 @@
-- Before you start the workflow connector you have to specify the schema of the data it handles in the `descriptor.json` file.
+Before you start the workflow connector you have to specify the schema of the data it handles in the `config/descriptor.json` file.
 
+In order to explain the steps required in going from data model to working `descriptor.json` file, we will use a basic example here that most people should be familiar with.
+
+## Since everyone loves coffee
+
+Let's assume we want to create a workflow that can instruct an intern on how to make coffee for the rest of our team. 
+
+In order for the intern to do their job properly, there are three things the intern must know: Firstly, they should know what style of coffee we want, secondly, what the necessary ingredients are and last but not least how to properly use the machines to make the best batch of coffee possible. If we model these requirements in a relational database we could end up with a data model that looks similar to the following diagram:
+
+![coffee-data-model]()
+
+ result as to whats depicted in the following diagramm. 
 The general workflow looks like this for an existing mysql database:
 
 1. Reverse-engineer the existing database using `mysqldump --database example` on the commandline or a tool like mysql-workbench to connect to the database directly
