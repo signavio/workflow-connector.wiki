@@ -9,18 +9,8 @@ Welcome to the workflow connector wiki! Here you will find information to help y
 
 ## Edit `config.yml`
 
-Once the prerequisites have been met, the `config.yml` file should be configured to include the settings specific to your environment.
+Once the prerequisites have been met, the `config.yml` file should be configured to include the settings specific to your environment. The following snippet shows an example of what this could look like. Other examples can be found in the [config.example.yml](https://github.com/signavio/workflow-connector/blob/master/config/config.example.yml) file.
 
-#### port
-
-The port to listen on. This should be port 443 if you have TLS enabled otherwise you can choose any other custom port.
-
-#### database
-
-The `driver` option specifies which go driver will be used to communicate with the database. A list of supported databases and their corresponding drivers can be found on the [Supported Databases](Supported-Databases) page. The `url` option specifies the connection parameters and other stuff
-
-Server setup
-- `config.yml` should be edited
 ```yml
 port: 443
 database:
@@ -37,7 +27,14 @@ auth:
   passwordHash: "$argon2i$v=19$m=512,t=2,p=2$SUxvdmVTYWx0Q2FrZXMhISE$UgSWnBB5OkdqMAu+OfvwNLVMUijMnnmVm0kRSfmS9E8"
 logging: false
 ```
-- tcp port 443 should be open to the public internet
+#### port
+
+The port to listen on. This should be port 443 if you have TLS enabled otherwise you can choose any other custom port.
+
+#### database
+
+The `driver` option specifies which go driver will be used to communicate with the database. A list of supported databases and their corresponding drivers can be found on the [Supported Databases](Supported-Databases) page. The `url` option specifies the connection parameters and other stuff
+
 - valid TLS Certificate should be generated (if the certificate was generated through intermediate CA(s), make sure to include all of their certificates in the server's certificate)
 
 ## Walkthrough
