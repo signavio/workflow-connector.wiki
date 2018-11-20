@@ -10,11 +10,11 @@ Let's assume we want to create a workflow that can instruct an intern on how to 
 2. What are the necessary ingredients?
 3. How do I properly use the machines to make the best batch of coffee possible?
 
-If we model these requirements in a relational database we could end up with a data model that looks similar to the following diagram:
+We can use these requirements to come up with a data model that we can implement in a relational database. The following diagram shows how this data model could look like:
 
 ![coffee-data-model](https://github.com/signavio/workflow-connector/blob/master/docs/images/coffee-data-model.png?raw=true "Coffee data model")
 
-Translating this diagram into plain english results in the following:
+This diagram is a little abstract so let's express what our intentions are with this data model in plain english.
 
 - A recipe contains instructions for the intern to follow. Making a recipe requires **only one** piece of equipment. A recipe of course contains **many** ingredients.
 - A piece of equipment can be used in **many** different recipes.
@@ -24,4 +24,6 @@ Using the `equipment` table as an example, let's look at how we could translate 
 
 ![coffee-example-equipment-table](https://github.com/signavio/workflow-connector/blob/master/docs/images/coffee-example-equipment-table.png?raw=true "Equipment table mapping")
 
-The diagram shows that a mapping must be performed between the database specific type (mysql's `datetime` here) and Signavio Workflow Accelerator [native type](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#data-types-and-formats) (Workflow Accelerator's native `date type`)
+The diagram shows that a mapping must be performed between the database specific type (mysql's `datetime` here) and Signavio Workflow Accelerator [native type](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#data-types-and-formats) (here the `date / datetime` type)
+
+The `recipes` table is a little more complex, since we will also need to model the many to one relationship it has with the `equipment` table in the `descriptor.json` file.
