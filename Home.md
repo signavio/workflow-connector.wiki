@@ -33,7 +33,7 @@ The port to listen on. This should be port 443 if you have TLS enabled otherwise
 
 #### database
 
-The `driver` option specifies which go driver will be used to communicate with the database. A list of supported databases and their corresponding drivers can be found on the [Supported Databases](Supported-Databases) page. The `url` option specifies the connection parameters and other stuff
+The `driver` option specifies which golang driver will be used to communicate with the database. A list of supported databases and their corresponding drivers can be found on the [Supported Databases](Supported-Databases) page. The `url` option specifies the connection parameters and other stuff
 
 - valid TLS Certificate should be generated (if the certificate was generated through intermediate CA(s), make sure to include all of their certificates in the server's certificate)
 
