@@ -9,6 +9,8 @@ Welcome to the workflow connector wiki! Here you will find information to help y
 
 ## Edit `config.yml`
 
+Once the prerequisites have been met, the `config.yml` file should be configured to include the settings specific to your environment.
+
 #### port
 
 The port to listen on. This should be port 443 if you have TLS enabled otherwise you can choose any other custom port.
