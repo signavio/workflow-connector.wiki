@@ -13,5 +13,12 @@ Welcome to the workflow connector wiki! Here you will find information to help y
 - [Adding the connector to your Workflow Accelerator workspace](Adding-Connector)
 - [Using a SAP-ERP system as endpoint](SAP-Endpoint)
 
+## Next steps
+
+After the connector is running and the database has been provisioned, a Workflow Accelerator administrator can [add](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#configuring-a-connector) the connector to a workspace under _Services & Connector_ menu entry. 
+
+A process owner can then use the connector in a process to populate a drop down field dynamically using data from the database. More information about this can be found [here](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html)
+
 ## Checklist
+
 - [Technical requirements for an on premise rollout](Technical-requirements-for-an-on-premise-rollout)
