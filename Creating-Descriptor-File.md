@@ -28,5 +28,12 @@ The diagram shows the equipment table schema which contains an attribute entitle
 
 In order for the Signavio Workflow Accelerator to know what the structure of the data retrieved from the database looks like, a mapping needs to performed. This mapping is specified in the `descriptor.json` file, a snippet of which is shown in the diagram in the bottom left. 
 
+Here you can see how a mapping is performed on the attributes' names and data types:
 
-The `recipes` table is a little more complex, since we will also need to model the many to one relationship it has with the `equipment` table in the `descriptor.json` file.
+| database attribute name          | workflow connector attribute name  |
+| -------------------------------- | ---------------------------------- |
+| `purchase_date`                  | `purchaseDate`                     |
+| **database attribute type**      | **workflow connector native type** |
+| DATETIME                         |  date / datetime                   | 
+
+Looking at similar mapping for the `recipes` table is a little more complex, since we will also need to model the many to one relationship it has with the `equipment` table.
