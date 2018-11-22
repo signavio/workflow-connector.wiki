@@ -24,6 +24,9 @@ Using the `equipment` table as an example, let's look at how we could translate 
 
 ![coffee-example-equipment-table](https://github.com/signavio/workflow-connector/blob/master/docs/images/coffee-example-equipment-table.png?raw=true "Equipment table mapping")
 
-The diagram shows that a mapping must be performed between the database specific type (mysql's `datetime` here) and Signavio Workflow Accelerator [native type](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#data-types-and-formats) (here the `date / datetime` type)
+The diagram shows the equipment table schema which contains an attribute entitled `purchase_date` (highlighted in yellow) that is of data type `DATETIME` (highlighted in green). The corresponding example data is shown on the right. 
+
+The table schema must be mapped into the `descriptor.json` file so that the workflow connector knows which equipment attributes to map and how these database specific data types map onto the Signavio Workflow Accelerator [native types](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#data-types-and-formats) (here the `date / datetime` type)
+
 
 The `recipes` table is a little more complex, since we will also need to model the many to one relationship it has with the `equipment` table in the `descriptor.json` file.
