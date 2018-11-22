@@ -16,9 +16,9 @@ We can use these requirements to come up with a data model that we can implement
 
 This diagram is a little abstract so let's express what our intentions are with this data model in plain english.
 
-- A recipe contains instructions for the intern to follow. Making a recipe requires **only one** piece of equipment. A recipe of course contains **many** ingredients.
-- A piece of equipment can be used in **many** different recipes.
-- The database keeps track of the ingredients in stock in the `inventory` table. When the intern is shown the ingredients necessary for a recipe he or she will also be shown if there is enough of these ingredients in stock.
+- A *Recipe* contains instructions for the intern to follow. Making a Recipe requires **only one** piece of *Equipment*. A Recipe of course contains **many** *Ingredients*.
+- A single Equipment can be used in **many** different Recipes.
+- The database keeps track of the Ingredients in stock in the `inventory` table. When the intern is shown the Ingredients necessary for a Recipe he or she will also be shown if there is enough of these Ingredients in stock.
 
 Using the `equipment` table as an example, let's look at how we could translate the table's schema into a valid [record type descriptor](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#id9) that we can then insert into our `descriptor.json` file.
 
