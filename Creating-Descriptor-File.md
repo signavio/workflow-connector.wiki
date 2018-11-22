@@ -26,7 +26,7 @@ Using the `equipment` table as an example, let's look at how we could translate 
 
 The diagram shows the equipment table schema which contains an attribute entitled `purchase_date` (highlighted in yellow) that is of data type `DATETIME` (highlighted in green). The corresponding example data is shown on the right. 
 
-The table schema must be mapped into the `descriptor.json` file so that the workflow connector knows which equipment attributes to map and how these database specific data types map onto the Signavio Workflow Accelerator [native types](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#data-types-and-formats) (here the `date / datetime` type)
+In order for the Signavio Workflow Accelerator to know what the structure of the data retrieved from the database looks like, a mapping needs to performed. This mapping is specified in the `descriptor.json` file, a snippet of which is shown in the diagram in the bottom left. 
 
 
 The `recipes` table is a little more complex, since we will also need to model the many to one relationship it has with the `equipment` table in the `descriptor.json` file.
