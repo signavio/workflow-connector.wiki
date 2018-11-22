@@ -38,3 +38,8 @@ Here you can see how a mapping is performed on the attributes' names and data ty
 
 Looking at the mapping for the `recipes` table shows how to create mappings for tables that have relationships with other tables. Below we see how we can annotate the `descriptor.json` file with a `relationship` section to include the many-to-one relationship it has with the `equipment` table.
 
+![coffee-example-recipes-table](https://github.com/signavio/workflow-connector/blob/master/docs/images/coffee-example-recipes-table.png?raw=true "Recipes table mapping")
+
+Although the original `recipes` table does not have an attribute called `equipment`, we can add this attribute to the `descriptor.json` file and tell it that this will represent a related `equipment`. At the bottom right of the diagramm, we see what the workflow connector outputs for data when asked to return the data for the recipe with id = 1.
+
+You can find the complete mapping for this coffee example in the [`config/descriptor.json`](https://github.com/signavio/workflow-connector/blob/master/config/descriptor.json) file in this repository.
