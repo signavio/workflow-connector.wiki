@@ -6,7 +6,7 @@ In order to explain the steps required in going from data model to working `desc
 
 Let's assume we want to create a workflow that can instruct an intern on how to make coffee for the rest of our team. In order for the intern to do their job properly, there are *three* things the intern must know: 
 
-1. What style of coffee we want?
+1. What style of coffee do we want?
 2. What are the necessary ingredients?
 3. How do I properly use the machines to make the best batch of coffee possible?
 
