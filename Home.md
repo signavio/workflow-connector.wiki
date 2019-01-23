@@ -8,7 +8,7 @@ Welcome to the workflow connector wiki! Here you will find information to help y
 - [ ] You have provisioned all firewalls with appropriate rules to allow traffic between Signavio's Workflow Accelerator and the Workflow Connector Web Service as well as traffic between your internal database and the Workflow Connector Web Service
 
 ## Walkthrough
-- [creating a descriptor file from an entity-relationship data model](Creating-Descriptor-File)
+- [creating a descriptor file from an entity-relationship data model](Creating-the-descriptor-file)
 - [project structure](Project-Structure)
 - [Adding the connector to your Workflow Accelerator workspace](Adding-Connector)
 - [Using a SAP-ERP system as endpoint](SAP-Endpoint)
