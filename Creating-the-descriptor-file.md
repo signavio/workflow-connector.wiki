@@ -2,6 +2,8 @@ Before you start the workflow connector you have to specify the schema of the da
 
 In order to explain the steps required in going from data model to working `descriptor.json` file, we will use a basic example here that most people should be familiar with. If you are able to setup a test database, you can follow along by using the database specific migration files provided in the [build](https://github.com/signavio/workflow-connector/tree/master/build) folder.
 
+If you are just looking for a script to help you to create a valid `descriptor.json` file from a dump of a table schema (using the output from `DESCRIBE <tableName>` in mysql for instance) then you will find a python script in the [scripts](https://github.com/signavio/workflow-connector/tree/master/scripts) folder which performs this conversion.
+
 ## Since everyone loves coffee
 
 Let's assume we want to create a workflow that can instruct an intern on how to make coffee for the rest of our team. In order for the intern to do their job properly, there are *three* things the intern must know: 
