@@ -1,12 +1,12 @@
 
-You can test the deployment with a local sqlite database to make sure that the RESTful API is behaving properly. The following sections demonstrate how this can be done.
+You can test the deployment with a local sqlite database to make sure that the RESTful API is behaving properly. Alternatively, you can also use the workflow connector herokuapp at [[https://workflow-connector-test.herokuapp.com]] (using the HTTP Basic Authentication credentials, username: `wfauser`, password: `Foobar`) if you don't want to test on your own database just yet. The following sections demonstrate how to perform these tests on a local sqlite database.
 
 ### Since everyone loves coffee ###
 
 Let's assume we want to create a workflow that can instruct an intern on how to make coffee for the rest of our team. 
 On a high level the intern would need to know what style of coffee we want, what the necessary ingredients are and how to properly use the machines to make the best batch of coffee possible. If we model these requirements in a database we could end up with a similar result as to whats depicted in the following diagramm.
- 
-![TODO](erm.png)
+
+![The Example Data Model](https://github.com/signavio/workflow-connector/blob/master/docs/images/coffee-data-model.png?raw=true "The Example Data Model")
 
 Translating this diagramm to plain english would result in the following:
 
