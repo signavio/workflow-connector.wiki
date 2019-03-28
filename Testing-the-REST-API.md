@@ -303,7 +303,7 @@ curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base6
   }
 }
 ```
-And again using javascript
+And lastly using javascript
 
 ```js
 const id = '5'
