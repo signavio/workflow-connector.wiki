@@ -11,7 +11,7 @@ Welcome to the workflow connector wiki! Here you will find information to help y
 - [creating a descriptor file from an entity-relationship data model](Creating-the-descriptor-file)
 - [project structure](Project-Structure)
 - [Adding the connector to your Workflow Accelerator workspace](Adding-Connector)
-- [Using a SAP-ERP system as endpoint](SAP-Endpoint)
+- [Examples on how to use the REST-API](Testing-the-REST-API)
 
 ## Next steps
 
