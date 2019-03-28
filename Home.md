@@ -1,24 +1,28 @@
 # Workflow Accelerator Connector Wiki
 
-Welcome to the workflow connector wiki! Here you will find information to help you get started configuring the workflow connector.
+In this wiki you will find information to help familiarize yourself with the workflow connector and how to perform some rudimentary testing to ensure that the connector is working as intended.
 
-## Prerequisites
+## Installation and Configuration
 
-- [ ] You have followed the Installation section of the [README](https://github.com/signavio/workflow-connector) and have either downloaded the `workflow-connector` binary with associated configuration files or have compiled it yourself
-- [ ] You have provisioned all firewalls with appropriate rules to allow traffic between Signavio's Workflow Accelerator and the Workflow Connector Web Service as well as traffic between your internal database and the Workflow Connector Web Service
+For installation and configuration steps refer to this repository's [README](https://github.com/signavio/workflow-connector) file.
 
-## Walkthrough
-- [creating a descriptor file from an entity-relationship data model](Creating-the-descriptor-file)
-- [project structure](Project-Structure)
-- [Adding the connector to your Workflow Accelerator workspace](Adding-Connector)
-- [Examples on how to use the REST-API](Testing-the-REST-API)
+> **Note:** Make sure you have provisioned all firewalls with appropriate rules to allow traffic between Signavio's Workflow Accelerator and the Workflow Connector Web Service as well as traffic between your internal database and the Workflow Connector Web Service
 
-## Next steps
+### Adding the connector to your Workflow Accelerator workspace
 
 After the connector is running and the database has been provisioned, a Workflow Accelerator administrator can [add](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html#configuring-a-connector) the connector to a workspace under _Services & Connector_ menu entry. 
 
 A process owner can then use the connector in a process to populate a drop down field dynamically using data from the database. More information about this can be found [here](https://docs.signavio.com/userguide/workflow/en/integration/connectors.html)
 
-## Checklist
+## Walkthroughs
+
+- [creating a descriptor file from an entity-relationship data model](Creating-the-descriptor-file)
+
+## Technical resources
+
+- [Examples on how to use the REST-API](Testing-the-REST-API)
+- [project structure](Project-Structure)
+
+## Checklists
 
 - [Technical requirements for an on premise rollout](Technical-requirements-for-an-on-premise-rollout)
