@@ -32,7 +32,7 @@ For testing purposes, we can execute the sqlite migration script provided in the
 
 | id | name                        | acquisition_cost | purchase_date       |
 |----|-----------------------------|------------------|---------------------|
-|  1 | Bialetti Moka Express 6 cup |         25.95000 | 2017-12-12 12:00:00 |
+|  1 | Bialetti Moka Express 6 cup |         25.95000 | 2017-12-11 12:00:00 |
 |  2 | Sanremo Café Racer          |       8477.85000 | 2017-12-12 12:00:00 |
 |  3 | Buntfink SteelKettle        |         39.95000 | 2017-12-12 12:00:00 |
 |  4 | Copper Coffee Pot Cezve     |         49.95000 | 2017-12-12 12:00:00 |
@@ -54,7 +54,7 @@ Listening on :8080
 
 #### Exercise the REST API ####
 
-Now we can test the functionality of the connector's REST API either in a new terminal, or using the following the [postman collection](TODO). All HTTP requests are sent using HTTP basic auth with the default username (`wfauser`) password (`Foobar`) combination here.
+Now we can test the functionality of the connector's REST API either in a new terminal, or using a [javascript action](https://docs.signavio.com/userguide/workflow/en/action-types.html#javascript-action) in the Signavio Workflow Accelerator. The Workflow Connector's REST API aims to behave as any well crafted RESTful API should. A basic overview of REST can be found [here](https://restapitutorial.com/lessons/restquicktips.html). All HTTP requests are sent using HTTP basic auth with the default username (`wfauser`) password (`Foobar`) combination here.
 
 Go ahead and fetch the equipment with id 1 by sending a `HTTP GET` request to the connector using the `curl` command (you can `apt-get install curl` if `curl` is not yet installed):
 
@@ -75,24 +75,59 @@ curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base6
 <
 ## Data
 {
-  "cost": {
-    "amount": 119,
+  "acquisitionCost": {
+    "amount": 25.95,
     "currency": "EUR"
   },
-  "equipmentMaintenance": [],
-  "equipmentWarranty": [],
   "id": "1",
-  "name": "Stainless Steel Cooling Spiral",
-  "purchaseDate": "2017-09-07T12:00:00Z"
+  "name": "Bialetti Moka Express 6 cup",
+  "purchaseDate": "2017-12-11T12:00:00.000Z",
+  "recipes": []
 }
 ```
+Alternatively the same can be tested in a javascript action within workflow using the following javascript code.
+> **Note:** Make sure to replace the `host` variable with your configuration
 
+```js
+const id = '1'
+const host = 'http://localhost:8080'
+const url = `${host}/equipment/${id}`
+const auth = {
+  user: 'wfauser',
+  pass: 'Foobar'
+}
+const requestOptions = {auth: auth, url: url}
+request.get(requestOptions, (error, response, body) => {
+  if (error) {
+    console.log(error)
+    return
+  }
+  if (response.statusCode > 399) {
+    console.log(new Error('Received an error status code'))
+    return
+  }
+  console.log(body)
+})
+```
+```json
+// console.log output ->
+{
+  "acquisitionCost": {
+    "amount": 25.95,
+    "currency": "EUR"
+  },
+  "id": "1",
+  "name": "Bialetti Moka Express 6 cup",
+  "purchaseDate": "2017-12-11T12:00:00.000Z",
+  "recipes": []
+}
+```
 #### Insert a new equipment in the database ####
 
-You can create a new product by sending a `HTTP POST` to the appropriate route (here `/equipment`)
+You can create a new product by sending a `HTTP POST` to the appropriate route (here `/equipment`). You will either receive a response containing the newly inserted equipment or an HTTP success status code `204 No Content`. 
 
 ```sh
-curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base64)" --request POST --data 'name=Malt+mill+550&acquisitionCost=1270&purchaseDate=2016-09-04+11:00:00' http://localhost:8080/equipment
+curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base64)" --request POST --data 'name=Malt+mill+550&acquisitionCost=1270&purchaseDate=2016-09-04T11:00:00.000Z' http://localhost:8080/equipment
 
 # Response:
 ## Headers
@@ -112,29 +147,68 @@ curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base6
 <
 ## Data
 {
-  "cost": {
+  "acquistionCost": {
     "amount": 1270,
     "currency": "EUR"
   },
-  "equipmentMaintenance": [],
-  "equipmentWarranty": [],
   "id": "5",
   "name": "Malt mill 550",
-  "purchaseDate": "2017-09-04T11:00:00Z"
+  "purchaseDate": "2016-09-04T11:00:00.000Z",
+  "recipes": []
+}
+```
+And now using javascript
+
+```js
+const host = 'http://localhost:8080'
+const url = `${host}/equipment`
+const auth = {
+  user: 'wfauser',
+  pass: 'Foobar'
+}
+const form = {
+  name: 'Malt mill 550',
+  acquisitionCost: 1270,
+  purchaseDate: '2016-09-04T11:00:00.000Z'
+}
+const requestOptions = {auth: auth, url: url, form: form}
+request.post(requestOptions, (error, response, body) => {
+  if (error) {
+    console.log(error)
+    return
+  }
+  if (response.statusCode > 399) {
+    console.log(new Error('Received an error status code'))
+    return
+  }
+  console.log(body)
+})
+```
+```json
+// console.log output ->
+{
+  "acquisitionCost": {
+    "amount": 1270,
+    "currency": "EUR"
+  },
+  "id": "5",
+  "name": "Malt mill 550",
+  "purchaseDate": "2016-09-04T11:00:00.000Z",
+  "recipes": []
 }
 ```
 
 #### Updating an existing product ####
 
-By sending a `HTTP PUT` to `/equipment` you can change existing entries. Let's go ahead an adjust the name of the malt mill we just added recently.
+By sending a `HTTP PATCH` to `/equipment` you can change existing entries. Let's go ahead an adjust the name of the malt mill we just added recently.
 
 
 ```sh
-curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base64)" --request PUT --data 'name=Malt+mill+400' http://localhost:8080/equipment/5
+curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base64)" --request PATCH --data 'name=Malt+mill+400' http://localhost:8080/equipment/5
 
 # Response:
 ## Headers
-> PUT /equipment HTTP/1.1
+> PUT /equipment/5 HTTP/1.1
 > Host: localhost:8080
 > User-Agent: curl/7.56.1
 > Accept: */*
@@ -154,14 +228,120 @@ curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base6
     "amount": 1270,
     "currency": "EUR"
   },
-  "equipmentMaintenance": [],
-  "equipmentWarranty": [],
   "id": "5",
   "name": "Malt mill 400",
-  "purchaseDate": "2017-09-04T11:00:00Z"
+  "purchaseDate": "2016-09-04T11:00:00.000Z"
 }
 ```
+And again using javascript
 
+```js
+const id = '5'
+const host = 'http://localhost:8080'
+const url = `${host}/equipment/${id}`
+const auth = {
+  user: 'wfauser',
+  pass: 'Foobar'
+}
+const form = {
+  name: 'Malt mill 400'
+}
+const requestOptions = {auth: auth, url: url, form: form}
+request.post(requestOptions, (error, response, body) => {
+  if (error) {
+    console.log(error)
+    return
+  }
+  if (response.statusCode > 399) {
+    console.log(new Error('Received an error status code'))
+    return
+  }
+  console.log(body)
+})
+```
+```json
+// console.log output ->
+{
+  "acquisitionCost": {
+    "amount": 1270,
+    "currency": "EUR"
+  },
+  "id": "5",
+  "name": "Malt mill 400",
+  "purchaseDate": "2016-09-04T11:00:00.000Z",
+  "recipes": []
+}
+```
 #### Deleting an existing product ####
 
-TODO: deletion is not supported at the moment.
+We can delete existing entries in a table by sending a `HTTP DELETE` to the `/equipment/5` entry. We will then receive a `200 OK` HTTP status code back.
+
+```sh
+curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base64)" --request PATCH --data 'name=Malt+mill+400' http://localhost:8080/equipment/5
+
+# Response:
+## Headers
+> PUT /equipment/5 HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/7.56.1
+> Accept: */*
+> Authorization: Basic d2ZhdXNlcjpGb29iYXI=
+> Content-Type: application/x-www-form-urlencoded
+> Content-Length: 45
+>
+* upload completely sent off: 45 out of 45 bytes
+< HTTP/1.1 200 OK
+< Content-Type: application/json
+< Date: Fri, 23 Mar 2018 21:33:47 GMT
+< Content-Length: 2
+<
+## Data
+{
+  "cost": {
+    "amount": 1270,
+    "currency": "EUR"
+  },
+  "id": "5",
+  "name": "Malt mill 400",
+  "purchaseDate": "2016-09-04T11:00:00.000Z"
+}
+```
+And again using javascript
+
+```js
+const id = '5'
+const host = 'http://localhost:8080'
+const url = `${host}/equipment/${id}`
+const auth = {
+  user: 'wfauser',
+  pass: 'Foobar'
+}
+const form = {
+  name: 'Malt mill 400'
+}
+const requestOptions = {auth: auth, url: url, form: form}
+request.post(requestOptions, (error, response, body) => {
+  if (error) {
+    console.log(error)
+    return
+  }
+  if (response.statusCode > 399) {
+    console.log(new Error('Received an error status code'))
+    return
+  }
+  console.log(body)
+})
+```
+```json
+// console.log output ->
+{
+  "acquisitionCost": {
+    "amount": 1270,
+    "currency": "EUR"
+  },
+  "id": "5",
+  "name": "Malt mill 400",
+  "purchaseDate": "2016-09-04T11:00:00.000Z",
+  "recipes": []
+}
+```
