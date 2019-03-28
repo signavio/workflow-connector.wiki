@@ -208,7 +208,7 @@ curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base6
 
 # Response:
 ## Headers
-> PUT /equipment/5 HTTP/1.1
+> PATCH /equipment/5 HTTP/1.1
 > Host: localhost:8080
 > User-Agent: curl/7.56.1
 > Accept: */*
@@ -247,7 +247,7 @@ const form = {
   name: 'Malt mill 400'
 }
 const requestOptions = {auth: auth, url: url, form: form}
-request.post(requestOptions, (error, response, body) => {
+request.patch(requestOptions, (error, response, body) => {
   if (error) {
     console.log(error)
     return
@@ -277,11 +277,11 @@ request.post(requestOptions, (error, response, body) => {
 We can delete existing entries in a table by sending a `HTTP DELETE` to the `/equipment/5` entry. We will then receive a `200 OK` HTTP status code back.
 
 ```sh
-curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base64)" --request PATCH --data 'name=Malt+mill+400' http://localhost:8080/equipment/5
+curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base64)" --request DELETE http://localhost:8080/equipment/5
 
 # Response:
 ## Headers
-> PUT /equipment/5 HTTP/1.1
+> DELETE /equipment/5 HTTP/1.1
 > Host: localhost:8080
 > User-Agent: curl/7.56.1
 > Accept: */*
@@ -297,13 +297,10 @@ curl --verbose --header "Authorization: Basic $(echo -n "wfauser:Foobar" | base6
 <
 ## Data
 {
-  "cost": {
-    "amount": 1270,
-    "currency": "EUR"
-  },
-  "id": "5",
-  "name": "Malt mill 400",
-  "purchaseDate": "2016-09-04T11:00:00.000Z"
+  "status": {
+    "code": 200,
+    "description": "Resource with uniqueID '5' successfully deleted from equipment table"
+  }
 }
 ```
 And again using javascript
@@ -316,11 +313,8 @@ const auth = {
   user: 'wfauser',
   pass: 'Foobar'
 }
-const form = {
-  name: 'Malt mill 400'
-}
-const requestOptions = {auth: auth, url: url, form: form}
-request.post(requestOptions, (error, response, body) => {
+const requestOptions = {auth: auth, url: url}
+request.delete(requestOptions, (error, response, body) => {
   if (error) {
     console.log(error)
     return
@@ -335,13 +329,9 @@ request.post(requestOptions, (error, response, body) => {
 ```json
 // console.log output ->
 {
-  "acquisitionCost": {
-    "amount": 1270,
-    "currency": "EUR"
-  },
-  "id": "5",
-  "name": "Malt mill 400",
-  "purchaseDate": "2016-09-04T11:00:00.000Z",
-  "recipes": []
+  "status": {
+    "code": 200,
+    "description": "Resource with uniqueID '4' successfully deleted from equipment table"
+  }
 }
 ```
