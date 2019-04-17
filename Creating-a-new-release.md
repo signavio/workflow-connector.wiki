@@ -6,7 +6,7 @@ sudo docker run --name mysql -e MYSQL_ROOT_PASSWORD=test -p3306:3306 -d mysql:5.
 ```
 ```sh
 # cwd = /workflow-connector
-./build/migrat-to-mysql.sh
+./build/migrate-to-mysql.sh
 ```
 ```sh
 MYSQL_DATABASE_URL="root:test@tcp(localhost:3306)/signavio?parseTime=true" go test ./... -args -db mysql
@@ -16,7 +16,7 @@ sudo docker run --name postgres -e POSTGRES_PASSWORD=test -p5432:5432 -d postgre
 ```
 ```sh
 # cwd = /workflow-connector
-./build/migrat-to-postgres.sh
+./build/migrate-to-postgres.sh
 ```
 ```sh
 POSTGRES_DATABASE_URL="postgres://signavio:test@localhost/signavio?sslmode=disable" go test ./... -args -db postgres
@@ -27,7 +27,7 @@ sudo docker run --name oracle-12c -p 8080:8080 -p 1521:1521 sdaros/oracle-12c
 ```
 ```sh
 # cwd = /workflow-connector
-./build/migrat-to-oracle.sh
+./build/migrate-to-oracle.sh
 ```
 ```sh
 ORACLE_DATABASE_URL="system/oracle@localhost/xe" go test ./... -args -db oracle  
