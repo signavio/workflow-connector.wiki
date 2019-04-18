@@ -32,7 +32,17 @@ sudo docker run --name oracle-12c -p 8080:8080 -p 1521:1521 sdaros/oracle-12c
 ```sh
 ORACLE_DATABASE_URL="system/oracle@localhost/xe" go test ./... -args -db oracle  
 ```
-1. depending on the OS
+2. Create executable binaries (depending on the OS)
 ```sh
 sudo OS=windows make all
+sudo cp bin/amd64/linux/workflow-connector.exe /tmp/workflow-connector_amd64_linux_v0.2.0.exe
 ```
+```sh
+sudo OS=linux make all
+sudo cp bin/amd64/linux/workflow-connector /tmp/workflow-connector_amd64_linux_v0.2.0
+```
+3. Also create a zip file of the `config/` directory 
+```sh
+zip -r /tmp/config.zip config/
+```
+4. Upload the three assets to the github release page
