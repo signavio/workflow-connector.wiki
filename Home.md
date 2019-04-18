@@ -26,3 +26,4 @@ A process owner can then use the connector in a process to populate a drop down 
 ## Checklists
 
 - [Technical requirements for an on premise rollout](Technical-requirements-for-an-on-premise-rollout)
+- [Creating a new release](Creating-a-new-release)
