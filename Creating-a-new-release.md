@@ -35,11 +35,11 @@ ORACLE_DATABASE_URL="system/oracle@localhost/xe" go test ./... -args -db oracle
 2. Create executable binaries (depending on the OS)
 ```sh
 sudo OS=windows make all
-sudo cp bin/amd64/linux/workflow-connector.exe /tmp/workflow-connector_amd64_linux_v0.2.0.exe
+sudo cp bin/amd64/linux/workflow-connector.exe /tmp/workflow-connector_amd64_windows_v0.2.1.exe
 ```
 ```sh
 sudo OS=linux make all
-sudo cp bin/amd64/linux/workflow-connector /tmp/workflow-connector_amd64_linux_v0.2.0
+sudo cp bin/amd64/linux/workflow-connector /tmp/workflow-connector_amd64_linux_v0.2.1
 ```
 3. Also create a zip file of the `config/` directory 
 ```sh
